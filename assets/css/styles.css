@@ -49,8 +49,9 @@
   --header-height: 68px;
   --shot-ratio: 16 / 10;
   --shot-text: #FFFDF8;
-  --iframe-height: 480px;
-  --iframe-height-desktop: 640px;
+  /* En celular el panel de extras ocupa la mitad de abajo: el iframe necesita alto para ambos. */
+  --iframe-height: min(640px, 82svh);
+  --iframe-height-desktop: min(780px, calc(100svh - 120px));
 
   --duration-fast: 160ms;
   --duration-base: 240ms;
@@ -1582,4 +1583,283 @@ html.is-theme-changing *::after {
     background-color: white;
     color: black;
   }
+}
+
+/* 20. Temporada navideña ----------------------------------------------------
+   Solo aplica con <html data-season="navidad">, que pone theme-boot.js del 1 de
+   diciembre al 6 de enero. Fuera de esas fechas el sitio queda como siempre. */
+[data-season="navidad"] {
+  --accent: #B3202A;
+  --on-accent: #FFF6EE;
+  --accent-soft: #F7E0DD;
+  --xmas-green: #1E6B46;
+  --xmas-gold: #E9B23A;
+  --xmas-navy: #12203F;
+  --xmas-snow: rgb(255 255 255 / 0.9);
+}
+
+[data-theme="dark"][data-season="navidad"] {
+  --accent: #FF7B7B;
+  --on-accent: #2A0B0E;
+  --accent-soft: #3A1820;
+  --xmas-green: #5CC98F;
+  --xmas-navy: #0E1730;
+}
+
+/* Cinta superior con la promo */
+.season-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1) var(--space-4);
+  padding: var(--space-2) var(--gutter);
+  background:
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.05) 0 12px, transparent 12px 24px),
+    #1E6B46;
+  color: #FFF6EE;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.season-ribbon-text { display: inline-flex; align-items: center; gap: var(--space-2); }
+
+.season-ribbon-star { color: var(--xmas-gold); }
+
+.season-ribbon-link {
+  color: #FFF6EE;
+  font-weight: var(--weight-medium);
+  text-decoration: underline;
+  text-decoration-color: var(--xmas-gold);
+  text-underline-offset: 3px;
+}
+
+/* Guirnalda de luces bajo el menú */
+[data-season="navidad"] .site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 12px;
+  background:
+    radial-gradient(circle at 12px 6px, #E5484D 3px, transparent 4.5px) 0 0 / 72px 12px repeat-x,
+    radial-gradient(circle at 36px 6px, var(--xmas-gold) 3px, transparent 4.5px) 0 0 / 72px 12px repeat-x,
+    radial-gradient(circle at 60px 6px, #3FB57A 3px, transparent 4.5px) 0 0 / 72px 12px repeat-x;
+  filter: drop-shadow(0 0 3px rgb(233 178 58 / 0.6));
+  pointer-events: none;
+  animation: lights-twinkle 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes lights-twinkle {
+  from { opacity: 0.65; }
+  to { opacity: 1; }
+}
+
+/* Nieve suave en la portada */
+[data-season="navidad"] .hero {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-season="navidad"] .hero > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+[data-season="navidad"] .hero::before {
+  content: "";
+  position: absolute;
+  inset: -260px 0 0;
+  background-image:
+    radial-gradient(circle, rgb(179 32 42 / 0.22) 2px, transparent 3px),
+    radial-gradient(circle, rgb(30 107 70 / 0.18) 1.5px, transparent 2.5px),
+    radial-gradient(circle, rgb(233 178 58 / 0.28) 2.5px, transparent 3.5px);
+  background-size: 190px 170px, 130px 210px, 260px 240px;
+  background-position: 20px 10px, 80px 60px, 140px 30px;
+  pointer-events: none;
+  animation: snow-fall 22s linear infinite;
+}
+
+[data-theme="dark"][data-season="navidad"] .hero::before {
+  background-image:
+    radial-gradient(circle, var(--xmas-snow) 1.6px, transparent 2.6px),
+    radial-gradient(circle, rgb(255 255 255 / 0.55) 1.2px, transparent 2.2px),
+    radial-gradient(circle, rgb(255 255 255 / 0.35) 2.2px, transparent 3.2px);
+}
+
+@keyframes snow-fall {
+  to { background-position: 20px 520px, 80px 690px, 140px 750px; }
+}
+
+/* Tarjeta de la promo de diciembre (como el volante) */
+.promo-card {
+  overflow: hidden;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.promo-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6) var(--space-5) 0;
+  height: 250px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.08) 1px, transparent 1.5px) 0 0 / 16px 16px,
+    radial-gradient(420px 220px at 50% 100%, rgb(233 178 58 / 0.18), transparent),
+    var(--xmas-navy);
+}
+
+.promo-sticker {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: 2;
+  display: grid;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--xmas-gold);
+  color: #1C1A17;
+  font-weight: var(--weight-medium);
+  font-size: 1.15rem;
+  line-height: 1.1;
+  text-align: center;
+  transform: rotate(-6deg);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.3);
+}
+
+.promo-sticker small { font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; }
+
+.promo-phone {
+  align-self: start;
+  display: grid;
+  gap: 7px;
+  width: 196px;
+  padding: 12px 10px 14px;
+  border: 7px solid #070B16;
+  border-bottom: 0;
+  border-radius: 28px 28px 0 0;
+  background-color: #FFFDF8;
+  color: #1C1A17;
+  font-size: 0.56rem;
+  box-shadow: 0 24px 50px rgb(0 0 0 / 0.45);
+}
+
+.mock-top { display: flex; align-items: center; justify-content: space-between; }
+
+.mock-top strong { color: #B3202A; font-size: 0.66rem; }
+
+.mock-menu { width: 12px; height: 7px; border-block: 1.5px solid #B3202A; position: relative; }
+
+.mock-hero {
+  display: grid;
+  gap: 2px;
+  padding: 12px 10px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #F0A37F, #E5805F);
+  color: #FFFDF8;
+}
+
+.mock-hero strong { font-size: 0.82rem; line-height: 1.15; }
+
+.mock-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+.mock-tile { display: grid; gap: 3px; padding: 5px; border-radius: 7px; background-color: #FBEFE6; }
+
+.mock-tile i { height: 22px; border-radius: 5px; background-color: #F2D5C4; }
+
+.mock-tile b { height: 3px; border-radius: 2px; background-color: #E7C2AE; }
+
+.mock-tile b + b { width: 60%; background-color: #E5805F; }
+
+.mock-map {
+  position: relative;
+  height: 22px;
+  border-radius: 6px;
+  background: repeating-linear-gradient(135deg, #E6ECF6 0 5px, #DCE4F2 5px 10px);
+}
+
+.mock-map span { position: absolute; top: 6px; left: 50%; width: 7px; height: 7px; border-radius: 50% 50% 50% 0; background-color: #D33A2C; transform: rotate(-45deg); }
+
+.mock-cta { padding: 6px; border-radius: 999px; background-color: #25D366; color: #FFFFFF; font-weight: var(--weight-medium); text-align: center; }
+
+.promo-body {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.promo-title {
+  font-size: clamp(1.7rem, 3.4vw, 2.2rem);
+  line-height: 1.05;
+}
+
+.promo-title em {
+  display: block;
+  color: var(--accent);
+  font-style: italic;
+}
+
+.promo-lead { color: var(--muted); }
+
+.promo-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+  font-weight: var(--weight-medium);
+}
+
+.promo-features li { display: flex; align-items: center; gap: var(--space-2); }
+
+.promo-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.promo-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: var(--border-width) solid var(--border);
+}
+
+.promo-price { display: grid; line-height: 1; }
+
+.promo-price small { color: var(--muted); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
+
+.promo-price strong { margin-block: 4px 2px; font-family: var(--font-display); font-size: 2.2rem; font-weight: var(--weight-medium); }
+
+.promo-price span { color: var(--muted); font-size: 0.85rem; }
+
+.promo-cta { padding-inline: var(--space-4); background-color: var(--xmas-green); color: #FFFFFF; }
+
+[data-theme="dark"] .promo-cta { color: #06140D; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-season="navidad"] .site-header::after,
+  [data-season="navidad"] .hero::before { animation: none; }
+}
+
+@media print {
+  .season-ribbon,
+  [data-season="navidad"] .site-header::after,
+  [data-season="navidad"] .hero::before { display: none; }
 }

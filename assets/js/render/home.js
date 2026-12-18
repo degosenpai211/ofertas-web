@@ -14,6 +14,7 @@ import {
   renderScreenshot,
   renderUsdAndDays,
 } from "./components.js"
+import { isSeasonOn, promoCardMarkup } from "./season.js"
 
 const CONTAINER_IDS = {
   heroOffer: "hero-offer",
@@ -49,6 +50,8 @@ const COMPARE_COLUMNS = [
 ]
 
 function heroOfferMarkup() {
+  // En temporada navideña la portada muestra la promo de diciembre en lugar del combo.
+  if (isSeasonOn()) return promoCardMarkup()
   const t = dict()
   const [frontDemo, backDemo] = BUNDLE.demos
   const savings = fillTemplate(t.offerSavings, { savings: formatBs(bundleSavingsBs()) })

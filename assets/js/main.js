@@ -6,10 +6,12 @@ import { renderFinalCta } from "./render/cta.js"
 import { renderHome } from "./render/home.js"
 import { renderPackDetail } from "./render/pack-detail.js"
 import { captureQuoteDraft, renderQuotePage } from "./render/quote.js"
+import { renderSeasonRibbon } from "./render/season.js"
 import { renderServices } from "./render/services.js"
 import { applyInitialTheme, watchSystemTheme } from "./theme.js"
 
 function renderPage() {
+  renderSeasonRibbon()
   renderChrome({ onLanguageChange: handleLanguageChange })
   applyStaticText()
   renderHome()
