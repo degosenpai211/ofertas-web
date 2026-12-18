@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Taller en números — Análisis de datos</title>
+    <title>Almacén en números — Análisis de ejemplo</title>
     <meta name="robots" content="noindex" />
     <link rel="stylesheet" href="demo.css" />
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -53,10 +53,10 @@
     </style>
   </head>
   <body>
-    <div class="demo"><span>Ejemplo · Análisis de datos · 12 semanas de muestra de un taller</span><a href="../index.html">Volver al catálogo</a></div>
+    <div class="demo"><span>Ejemplo · Análisis de datos · cifras de un almacén inventado</span><a href="../index.html">Volver al catálogo</a></div>
     <main>
-      <h1>Taller en números</h1>
-      <p class="sub">12 semanas de operación: ingresos, egresos, proformas y piezas sin recoger. Datos de práctica, no de un cliente.</p>
+      <h1>Almacén en números</h1>
+      <p class="sub">8 semanas de ejemplo: ventas, costos y lo que todavía no se cobró. No son cifras de un cliente.</p>
 
       <div class="kpis" id="kpis"></div>
 
@@ -64,10 +64,10 @@
         <section class="panel">
           <div class="panel-head">
             <div>
-              <h2>Ingresos y egresos por semana</h2>
+              <h2>Ventas y costos por semana</h2>
               <ul class="legend">
-                <li><i style="background:var(--income)"></i>Ingresos</li>
-                <li><i style="background:var(--expense)"></i>Egresos</li>
+                <li><i style="background:var(--income)"></i>Ventas</li>
+                <li><i style="background:var(--expense)"></i>Costos</li>
               </ul>
             </div>
             <button class="toggle" id="toggle" type="button" aria-pressed="false">Ver tabla</button>
@@ -80,8 +80,8 @@
         </section>
 
         <section class="panel">
-          <h2>En qué se va la plata</h2>
-          <p class="note">Egresos por rubro, 12 semanas</p>
+          <h2>En qué se va el gasto</h2>
+          <p class="note">Costos del ejemplo, 8 semanas</p>
           <div class="rows" id="rubros"></div>
         </section>
       </div>
@@ -95,14 +95,13 @@
 
         <section class="panel">
           <h2>La consulta detrás</h2>
-          <p class="note">Conversión de proforma a orden, por semana</p>
+          <p class="note">Ventas contra costos, por semana</p>
           <pre>SELECT semana,
-       COUNT(DISTINCT p.id)  AS proformas,
-       COUNT(DISTINCT o.id)  AS ordenes,
-       ROUND(100.0 * COUNT(DISTINCT o.id)
-             / COUNT(DISTINCT p.id)) AS conversion
-FROM proformas p
-LEFT JOIN ordenes o ON o.proforma_id = p.id
+       SUM(ventas) AS ventas,
+       SUM(costos) AS costos,
+       ROUND(100.0 * (SUM(ventas) - SUM(costos))
+             / SUM(ventas)) AS margen
+FROM movimientos
 GROUP BY semana
 ORDER BY semana;</pre>
         </section>
@@ -111,26 +110,21 @@ ORDER BY semana;</pre>
     <script src="embed.js"></script>
     <script>
       const WEEKS = [
-        { semana: "S1", ingresos: 8420, egresos: 6100, entregadas: 11, sinRecoger: 4, proformas: 18, ots: 9 },
-        { semana: "S2", ingresos: 9100, egresos: 6400, entregadas: 13, sinRecoger: 5, proformas: 16, ots: 10 },
-        { semana: "S3", ingresos: 7800, egresos: 7050, entregadas: 9, sinRecoger: 7, proformas: 21, ots: 8 },
-        { semana: "S4", ingresos: 10250, egresos: 6800, entregadas: 14, sinRecoger: 6, proformas: 19, ots: 12 },
-        { semana: "S5", ingresos: 9700, egresos: 7200, entregadas: 12, sinRecoger: 8, proformas: 17, ots: 11 },
-        { semana: "S6", ingresos: 8650, egresos: 8100, entregadas: 10, sinRecoger: 9, proformas: 22, ots: 7 },
-        { semana: "S7", ingresos: 11100, egresos: 7400, entregadas: 16, sinRecoger: 7, proformas: 20, ots: 13 },
-        { semana: "S8", ingresos: 10840, egresos: 7600, entregadas: 15, sinRecoger: 8, proformas: 18, ots: 12 },
-        { semana: "S9", ingresos: 9400, egresos: 8300, entregadas: 11, sinRecoger: 10, proformas: 24, ots: 9 },
-        { semana: "S10", ingresos: 12100, egresos: 7900, entregadas: 17, sinRecoger: 9, proformas: 21, ots: 14 },
-        { semana: "S11", ingresos: 11550, egresos: 8200, entregadas: 16, sinRecoger: 11, proformas: 19, ots: 13 },
-        { semana: "S12", ingresos: 11880, egresos: 8450, entregadas: 15, sinRecoger: 12, proformas: 23, ots: 12 },
+        { semana: "S1", ingresos: 4000, egresos: 2800, entregadas: 40, sinRecoger: 6 },
+        { semana: "S2", ingresos: 4600, egresos: 3000, entregadas: 44, sinRecoger: 5 },
+        { semana: "S3", ingresos: 4400, egresos: 3600, entregadas: 41, sinRecoger: 9 },
+        { semana: "S4", ingresos: 5800, egresos: 3400, entregadas: 52, sinRecoger: 4 },
+        { semana: "S5", ingresos: 5200, egresos: 3300, entregadas: 48, sinRecoger: 5 },
+        { semana: "S6", ingresos: 4900, egresos: 3800, entregadas: 45, sinRecoger: 8 },
+        { semana: "S7", ingresos: 6300, egresos: 3700, entregadas: 57, sinRecoger: 4 },
+        { semana: "S8", ingresos: 6100, egresos: 3600, entregadas: 55, sinRecoger: 3 },
       ]
       const RUBROS = [
-        { rubro: "Filamentos / Plastic 27", monto: 21400 },
-        { rubro: "Sueldos y salarios", monto: 18600 },
-        { rubro: "Alquileres", monto: 14400 },
-        { rubro: "Insumos y herramientas", monto: 12850 },
-        { rubro: "Servicios básicos", monto: 9200 },
-        { rubro: "Otros egresos", monto: 13050 },
+        { rubro: "Mercadería", monto: 14800 },
+        { rubro: "Alquiler del local", monto: 6400 },
+        { rubro: "Servicios", monto: 2800 },
+        { rubro: "Bolsas y empaque", monto: 1600 },
+        { rubro: "Otros gastos", monto: 1600 },
       ]
 
       const bs = (n) => `${String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".")} Bs`
@@ -140,31 +134,28 @@ ORDER BY semana;</pre>
 
       const ingresos = sum("ingresos")
       const egresos = sum("egresos")
-      const proformas = sum("proformas")
-      const ots = sum("ots")
       const first = WEEKS[0]
       const last = WEEKS[WEEKS.length - 1]
       const worst = WEEKS.reduce((low, week) => (marginPct(week) < marginPct(low) ? week : low))
       const topRubro = RUBROS.reduce((top, item) => (item.monto > top.monto ? item : top))
 
       document.getElementById("kpis").innerHTML = [
-        ["Ingresos", bs(ingresos), "12 semanas"],
+        ["Ventas", bs(ingresos), "8 semanas de ejemplo"],
         ["Margen", `${pct(ingresos - egresos, ingresos)}%`, bs(ingresos - egresos)],
-        ["Proforma → orden", `${pct(ots, proformas)}%`, `${ots} de ${proformas} proformas`],
-        ["Ticket promedio", bs(ingresos / sum("entregadas")), "por trabajo entregado"],
-        ["Piezas sin recoger", last.sinRecoger, `eran ${first.sinRecoger} en ${first.semana}`],
+        ["Ticket promedio", bs(ingresos / sum("entregadas")), "por venta"],
+        ["Por cobrar", last.sinRecoger, `eran ${first.sinRecoger} en ${first.semana}`],
       ].map(([label, value, detail]) => `<div class="kpi"><span>${label}</span><b>${value}</b><small>${detail}</small></div>`).join("")
 
       const scaleMax = Math.max(...WEEKS.map((week) => Math.max(week.ingresos, week.egresos)))
       document.getElementById("chart").innerHTML = WEEKS.map((week) => `<div class="week" tabindex="0">
         <span class="bar in" style="height:${(week.ingresos / scaleMax) * 100}%"></span>
         <span class="bar out" style="height:${(week.egresos / scaleMax) * 100}%"></span>
-        <span class="tip"><strong>${week.semana}</strong><br />Ingresos: ${bs(week.ingresos)}<br />Egresos: ${bs(week.egresos)}<br />Margen: ${marginPct(week)}%</span>
+        <span class="tip"><strong>${week.semana}</strong><br />Ventas: ${bs(week.ingresos)}<br />Costos: ${bs(week.egresos)}<br />Margen: ${marginPct(week)}%</span>
       </div>`).join("")
       document.getElementById("axis").innerHTML = WEEKS.map((week) => `<span>${week.semana}</span>`).join("")
 
-      document.getElementById("table-view").innerHTML = `<thead><tr><th>Semana</th><th>Ingresos</th><th>Egresos</th><th>Margen</th><th>Proformas</th><th>Órdenes</th><th>Sin recoger</th></tr></thead>
-        <tbody>${WEEKS.map((week) => `<tr><td>${week.semana}</td><td>${bs(week.ingresos)}</td><td>${bs(week.egresos)}</td><td>${marginPct(week)}%</td><td>${week.proformas}</td><td>${week.ots}</td><td>${week.sinRecoger}</td></tr>`).join("")}</tbody>`
+      document.getElementById("table-view").innerHTML = `<thead><tr><th>Semana</th><th>Ventas</th><th>Costos</th><th>Margen</th><th>Ventas hechas</th><th>Por cobrar</th></tr></thead>
+        <tbody>${WEEKS.map((week) => `<tr><td>${week.semana}</td><td>${bs(week.ingresos)}</td><td>${bs(week.egresos)}</td><td>${marginPct(week)}%</td><td>${week.entregadas}</td><td>${week.sinRecoger}</td></tr>`).join("")}</tbody>`
 
       const rubroMax = topRubro.monto
       const rubroTotal = RUBROS.reduce((acc, item) => acc + item.monto, 0)
@@ -174,10 +165,10 @@ ORDER BY semana;</pre>
       </div>`).join("")
 
       document.getElementById("recs").innerHTML = [
-        `<strong>Cobrar al entregar.</strong> Las piezas sin recoger pasaron de ${first.sinRecoger} a ${last.sinRecoger}: es plata ya trabajada que no entra a caja.`,
-        `<strong>Seguir las proformas.</strong> Solo ${pct(ots, proformas)}% termina en orden. Un mensaje a las 48 horas es el cambio más barato.`,
-        `<strong>Revisar ${worst.semana}.</strong> Fue la semana más floja: margen de ${marginPct(worst)}% con ${bs(worst.egresos)} de egresos.`,
-        `<strong>Negociar con el proveedor.</strong> ${topRubro.rubro} es el rubro más pesado: ${pct(topRubro.monto, rubroTotal)}% del gasto.`,
+        `<strong>Cobrar lo pendiente.</strong> En ${last.semana} quedan ${last.sinRecoger} ventas anotadas que todavía no entraron a caja.`,
+        `<strong>Mirar la semana, no solo el mes.</strong> ${worst.semana} fue la más justa: margen de ${marginPct(worst)}%.`,
+        `<strong>Revisar compras.</strong> ${topRubro.rubro} pesa ${pct(topRubro.monto, rubroTotal)}% del gasto de este ejemplo.`,
+        `<strong>No repetir el pedido “por las dudas”.</strong> En ${worst.semana} el costo se acercó demasiado a la venta.`,
       ].map((text) => `<li>${text}</li>`).join("")
 
       const toggle = document.getElementById("toggle")

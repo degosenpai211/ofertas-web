@@ -17,14 +17,14 @@ const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").mat
 // El precio de cada extra sale del catálogo; aquí solo va cómo se explica y qué parte de la página toca.
 const EXTRA_UI = {
   extraPage: { name: "Página extra", hint: "Una página más, por ejemplo planes y precios.", target: "#planes" },
-  staticBlog: { name: "Blog", hint: "Hasta 5 notas para que te encuentren en Google y te lean.", target: "#blog" },
+  staticBlog: { name: "Blog", hint: "Hasta 5 notas para aparecer en Google.", target: "#blog" },
   secondLanguage: { name: "Segundo idioma", hint: "Todo el sitio traducido, con selector de idioma.", target: ".lang" },
-  textPanel: { name: "Panel para cambiar textos", hint: "Editas los textos tú mismo, sin llamar al programador.", target: ".editbar" },
-  domainHosting: { name: "Dominio y hosting", hint: "Me encargo del trámite del dominio propio y la publicación." },
+  textPanel: { name: "Panel de textos", hint: "Cambias los textos tú mismo, sin programador.", target: ".editbar" },
+  domainHosting: { name: "Dominio y hosting", hint: "Tu dominio propio (.bo o .com) y la publicación." },
   floatingWhatsapp: { name: "WhatsApp flotante", hint: "Un botón siempre visible para escribirte.", target: ".wa-float button" },
   mapDirections: { name: "Mapa y cómo llegar", hint: "El mapa de tu oficina con el botón de ruta.", target: ".map" },
   themeToggle: { name: "Modo claro y oscuro", hint: "El visitante elige cómo ver el sitio.", target: ".theme-btn" },
-  workCarousel: { name: "Carrusel de trabajos", hint: "Tus casos o trabajos en un carrusel que se desliza.", target: "#casos" },
+  workCarousel: { name: "Carrusel de trabajos", hint: "Tus casos de éxito en un carrusel.", target: "#casos" },
 }
 
 const TEXT = {
@@ -279,11 +279,20 @@ const panel = startExtrasPanel({
 
 const { page, stage } = panel
 
+function setMenuOpen(isOpen) {
+  page.querySelector(".nav").classList.toggle("is-open", isOpen)
+  document.getElementById("menu-btn").setAttribute("aria-expanded", String(isOpen))
+}
+
 function bindPage() {
+  document.getElementById("menu-btn").addEventListener("click", () => {
+    setMenuOpen(!page.querySelector(".nav").classList.contains("is-open"))
+  })
   page.addEventListener("click", (event) => {
     const goto = event.target.closest("[data-goto]")
     if (goto) {
       event.preventDefault()
+      setMenuOpen(false)
       scrollToSection(goto.dataset.goto)
       return
     }

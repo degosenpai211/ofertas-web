@@ -4,111 +4,75 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Andes Market</title>
+    <title>Andes Market — E-commerce inicial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="demo.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
-    <style>
-      body { margin:0; font-family:Outfit,sans-serif; background:#faf6f1; color:#2a1c16; }
-      header { display:flex; justify-content:space-between; align-items:center; padding:16px 20px; background:#fff; border-bottom:1px solid #eadfd4; position:sticky; top:0; }
-      .cart-btn { background:#8c3b2a; color:#fff; border:0; border-radius:999px; padding:8px 14px; cursor:pointer; }
-      .filters { display:flex; gap:8px; padding:16px 20px 0; flex-wrap:wrap; }
-      .filters button { border:1px solid #eadfd4; background:#fff; border-radius:999px; padding:6px 12px; cursor:pointer; }
-      .filters button.on { background:#2a1c16; color:#fff; }
-      .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:14px; padding:20px; }
-      .card { background:#fff; border:1px solid #eadfd4; border-radius:16px; overflow:hidden; display:flex; flex-direction:column; }
-      .swatch { height:130px; }
-      .info { padding:12px; flex:1; }
-      .info p { margin:6px 0 0; color:#6d5b4f; }
-      .card > button { border:0; background:#8c3b2a; color:#fff; padding:10px; cursor:pointer; }
-      .drawer { position:fixed; inset:0 0 0 auto; width:min(360px,100%); background:#fff; box-shadow:none; border-left:1px solid #eadfd4; padding:20px; transform:translateX(100%); transition:transform .25s ease; z-index:30; }
-      .drawer.open { transform:none; }
-      .line { display:flex; justify-content:space-between; gap:8px; padding:8px 0; border-bottom:1px solid #f0e6dc; font-size:.92rem; }
-      .wa { display:inline-block; margin-top:12px; background:#25d366; color:#072; text-decoration:none; padding:10px 14px; border-radius:999px; }
-      .empty { color:#8a7b70; }
-    </style>
+    <link rel="stylesheet" href="extras-panel.css" />
+    <link rel="stylesheet" href="tienda.css" />
   </head>
   <body>
-    <div class="demo"><span>Ejemplo · E-commerce · 8.500 Bs (USD 775)</span><a href="../index.html">Volver al catálogo</a></div>
-    <header>
-      <strong>Andes Market</strong>
-      <button class="cart-btn" id="open" type="button">Carrito <b id="count">0</b></button>
-    </header>
-    <div class="filters" id="filters"></div>
-    <section class="grid" id="products"></section>
-    <aside class="drawer" id="drawer">
-      <h2>Pedido</h2>
-      <div id="list"></div>
-      <p>Total: <b id="total">0</b> Bs</p>
-      <a class="wa" id="wa" href="#">Pedir por WhatsApp</a>
-      <p><button type="button" id="close">Cerrar</button></p>
-    </aside>
+    <div class="demo"><span>Ejemplo · E-commerce inicial · <span data-pack-price>8.500 Bs</span> · activa los extras y mira el cambio</span><a href="../index.html" target="_top">Volver al catálogo</a></div>
+
+    <div class="page" id="page">
+      <header class="top">
+        <a class="brand" href="#" data-home><span class="brand-mark" aria-hidden="true"></span>Andes Market</a>
+        <div class="top-tools">
+          <button class="icon-btn" id="open-favs" type="button" data-extra="wishlist" aria-label="Favoritos" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
+            <b id="fav-count">0</b>
+          </button>
+          <button class="cart-btn" id="open-cart" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.4 10.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8z" /><path d="M9 7a3 3 0 0 1 6 0" /></svg>
+            Carrito <b id="cart-count">0</b>
+          </button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Hecho en Bolivia · envíos en Santa Cruz</p>
+          <h1>Textiles, café y cerámica de los Andes.</h1>
+          <p class="lead">Piezas de talleres de La Paz, Potosí y Caranavi. Pides aquí y te llega a casa en 24 a 48 horas.</p>
+        </div>
+        <ul class="perks">
+          <li><strong>Envío gratis</strong><span>desde 300 Bs</span></li>
+          <li><strong>Pago al recibir</strong><span>o por adelantado</span></li>
+          <li><strong>Cambios</strong><span>hasta 7 días</span></li>
+        </ul>
+      </section>
+
+      <div class="shop-bar">
+        <div class="filters" id="filters" role="group" aria-label="Categorías"></div>
+        <p class="result-count" id="result-count"></p>
+      </div>
+
+      <section class="grid" id="products" aria-live="polite"></section>
+
+      <footer class="foot">
+        <span class="brand"><span class="brand-mark" aria-hidden="true"></span>Andes Market</span>
+        <span>Tienda de muestra · los productos y precios son de ejemplo</span>
+      </footer>
+
+      <div class="scrim" id="scrim" data-overlay hidden></div>
+
+      <aside class="drawer" id="drawer" data-overlay aria-label="Carrito" hidden>
+        <header class="drawer-head">
+          <h2 id="drawer-title">Tu pedido</h2>
+          <button class="icon-btn" id="close-drawer" type="button" aria-label="Cerrar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </header>
+        <div class="drawer-body" id="drawer-body"></div>
+      </aside>
+
+      <div class="modal" id="product-modal" data-overlay role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-card" id="modal-card"></div>
+      </div>
+    </div>
+
     <script src="embed.js"></script>
-    <script>
-      const items = [
-        { name: "Aguayo chico", price: 120, color: "#8c3b2a", cat: "Textil" },
-        { name: "Taza cerámica", price: 85, color: "#c4a574", cat: "Casa" },
-        { name: "Café 250 g", price: 65, color: "#3c2a1e", cat: "Alimentos" },
-        { name: "Manta", price: 280, color: "#5c3d2e", cat: "Textil" },
-        { name: "Collar", price: 95, color: "#d7b07a", cat: "Joyas" },
-        { name: "Cuaderno", price: 40, color: "#11403f", cat: "Casa" },
-      ]
-      let cat = "Todos"
-      const cart = []
-      const cats = ["Todos", ...new Set(items.map((i) => i.cat))]
-      const filters = document.getElementById("filters")
-      cats.forEach((c) => {
-        const b = document.createElement("button")
-        b.textContent = c
-        b.onclick = () => { cat = c; paintFilters(); paintProducts() }
-        filters.appendChild(b)
-      })
-      function paintFilters() {
-        [...filters.children].forEach((b) => b.classList.toggle("on", b.textContent === cat))
-      }
-      function paintProducts() {
-        const root = document.getElementById("products")
-        root.innerHTML = ""
-        items.filter((i) => cat === "Todos" || i.cat === cat).forEach((item) => {
-          const el = document.createElement("article")
-          el.className = "card"
-          el.innerHTML = `<div class="swatch" style="background:${item.color}"></div>
-            <div class="info"><strong>${item.name}</strong><p>${item.price} Bs · ${item.cat}</p></div>
-            <button type="button">Agregar</button>`
-          el.querySelector("button").onclick = () => {
-            const found = cart.find((c) => c.name === item.name)
-            if (found) found.qty += 1
-            else cart.push({ ...item, qty: 1 })
-            paintCart()
-            document.getElementById("drawer").classList.add("open")
-          }
-          root.appendChild(el)
-        })
-      }
-      function paintCart() {
-        const n = cart.reduce((s, i) => s + i.qty, 0)
-        document.getElementById("count").textContent = String(n)
-        const total = cart.reduce((s, i) => s + i.price * i.qty, 0)
-        document.getElementById("total").textContent = String(total)
-        const list = document.getElementById("list")
-        if (!cart.length) {
-          list.innerHTML = `<p class="empty">El carrito está vacío.</p>`
-        } else {
-          list.innerHTML = cart.map((i, idx) => `<div class="line">
-            <span>${i.name} × ${i.qty}</span>
-            <span>${i.price * i.qty} Bs
-              <button type="button" data-i="${idx}">Quitar</button>
-            </span>
-          </div>`).join("")
-          list.querySelectorAll("[data-i]").forEach((b) => {
-            b.onclick = () => { cart.splice(Number(b.dataset.i), 1); paintCart() }
-          })
-        }
-        const lines = cart.map((i) => `${i.qty}× ${i.name}`).join(", ")
-        document.getElementById("wa").href = "https://wa.me/59170000000?text=" + encodeURIComponent("Pedido Andes Market: " + (lines || "vacío") + " — Total " + total + " Bs")
-      }
-      document.getElementById("open").onclick = () => document.getElementById("drawer").classList.add("open")
-      document.getElementById("close").onclick = () => document.getElementById("drawer").classList.remove("open")
-      paintFilters(); paintProducts(); paintCart()
-    </script>
+    <script type="module" src="tienda.js"></script>
   </body>
 </html>

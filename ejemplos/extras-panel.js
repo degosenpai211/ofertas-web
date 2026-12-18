@@ -24,7 +24,10 @@ function chromeMarkup({ title, included }) {
   const includedItems = included.map((item) => `<li>${item}</li>`).join("")
   return `<div class="workspace">
     <div class="viewport" data-part="viewport">
-      <div class="stage" data-part="stage" tabindex="0" aria-label="Vista previa del sitio"></div>
+      <div class="frame" data-part="frame">
+        <div class="stage" data-part="stage" tabindex="0" aria-label="Vista previa del sitio"></div>
+        <div class="overlay" data-part="overlay"></div>
+      </div>
       <p class="toast" data-part="toast" role="status" aria-live="polite"></p>
     </div>
     <aside class="panel" id="extras-panel" data-part="panel" aria-label="Extras del pack" hidden>
@@ -40,10 +43,10 @@ function chromeMarkup({ title, included }) {
         <button type="button" data-device="${DEVICES.phone}" aria-pressed="false">Celular</button>
       </div>
       <div class="panel-scroll">
-        <section class="base">
-          <h3>Incluido en el pack <span data-part="base-price"></span></h3>
+        <details class="base">
+          <summary><h3>Incluido en el pack <span data-part="base-price"></span></h3><span class="base-count">${included.length} cosas</span></summary>
           <ul>${includedItems}</ul>
-        </section>
+        </details>
         <h3 class="extras-title">Extras</h3>
         <ul class="extras" data-part="extras"></ul>
       </div>
@@ -59,12 +62,22 @@ function chromeMarkup({ title, included }) {
   </button>`
 }
 
+// Un extra por unidad (ej. producto extra) se cobra por las unidades que muestra la demo.
+function extraPriceBs(extra, ui) {
+  return extra.perUnit ? extra.priceBs * (ui.units ?? 1) : extra.priceBs
+}
+
+function extraPriceLabel(extra, ui) {
+  const total = `+ ${formatPricePair(extraPriceBs(extra, ui))}`
+  return extra.perUnit ? `${total} · ${ui.units ?? 1} × ${formatBs(extra.priceBs)}` : total
+}
+
 function extraRowMarkup(extra, ui) {
   return `<li class="extra">
     <label>
       <span class="extra-name">${ui.name}</span>
       <span class="extra-hint">${ui.hint}</span>
-      <span class="extra-price">+ ${formatPricePair(extra.priceBs)}</span>
+      <span class="extra-price">${extraPriceLabel(extra, ui)}</span>
       <span class="switch"><input type="checkbox" role="switch" value="${extra.id}" /><i></i></span>
     </label>
     <div data-proof="${extra.id}"></div>
@@ -77,7 +90,8 @@ function extraRowMarkup(extra, ui) {
  * @param {string} options.packName      nombre que va en el mensaje de WhatsApp
  * @param {string} options.title         título del panel
  * @param {string[]} options.included    lo que ya trae el pack
- * @param {Record<string, {name: string, hint: string, target?: string}>} options.extraUi
+ * @param {Record<string, {name: string, hint: string, target?: string, units?: number}>} options.extraUi
+ *        units: cuántas unidades cobra un extra perUnit del catálogo
  * @param {Record<string, () => string>} [options.proofs]  HTML que se muestra en el panel al activar el extra
  * @param {(api: object) => void} [options.onRender]       se llama después de cada cambio de estado
  * @param {(extraId: string|null, isOn: boolean, api: object) => boolean|void} [options.onToggle]
@@ -97,12 +111,16 @@ export function startExtrasPanel({ packId, packName, title, included, extraUi, p
   const fab = part("fab")
   const toast = part("toast")
   const extrasList = part("extras")
+  const overlay = part("overlay")
   stage.appendChild(page)
+  // data-overlay: cajones, avisos y ventanas de la demo. Van en una capa encima de la vista previa
+  // (dentro del marco de celular) en lugar de position: fixed, que los pondría sobre el panel.
+  page.querySelectorAll("[data-overlay]").forEach((element) => overlay.appendChild(element))
   let toastTimer
 
   const isActive = (extraId) => active.has(extraId)
   const activeExtras = () => pack.extras.filter((extra) => isActive(extra.id))
-  const totalBs = () => activeExtras().reduce((sum, extra) => sum + extra.priceBs, pack.priceBs)
+  const totalBs = () => activeExtras().reduce((sum, extra) => sum + extraPriceBs(extra, extraUi[extra.id]), pack.priceBs)
 
   function showToast(message) {
     toast.textContent = message
@@ -132,7 +150,7 @@ export function startExtrasPanel({ packId, packName, title, included, extraUi, p
     const extras = activeExtras()
     if (extras.length > 0) {
       lines.push("Con estos extras:")
-      extras.forEach((extra) => lines.push(`- ${extraUi[extra.id].name}: ${formatBs(extra.priceBs)}`))
+      extras.forEach((extra) => lines.push(`- ${extraUi[extra.id].name}: ${formatBs(extraPriceBs(extra, extraUi[extra.id]))}`))
     }
     lines.push(`Total: ${formatPricePair(totalBs())}`)
     return lines.join("\n")
@@ -148,7 +166,7 @@ export function startExtrasPanel({ packId, packName, title, included, extraUi, p
     part("order").href = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(orderMessage())}`
   }
 
-  const api = { pack, page, stage, isActive, showToast, highlight, renderProofs }
+  const api = { pack, page, stage, overlay, isActive, showToast, highlight, renderProofs }
 
   function render() {
     // data-extra: visible solo con el extra activo. data-without: visible solo sin él.
