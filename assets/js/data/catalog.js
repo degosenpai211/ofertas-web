@@ -19,7 +19,7 @@ function createDemo({ slug, brand, color, page = `${slug}.html` }) {
 const DEMOS = {
   landingOne: createDemo({ slug: "landing-1", brand: "Café Barrio", color: "#3C2A1E" }),
   landingThree: createDemo({ slug: "landing-3", brand: "Lucía Mendes", color: "#11403F" }),
-  web: createDemo({ slug: "web", brand: "Estudio Vargas", color: "#0D2137", page: "web/" }),
+  web: createDemo({ slug: "web", brand: "Estudio Vargas", color: "#0D2137", page: "web/index.html" }),
   shop: createDemo({ slug: "tienda", brand: "Andes Market", color: "#8C3B2A" }),
   frontend: createDemo({ slug: "frontend-pro", brand: "Aurea Studio", color: "#1A1816" }),
   ai: createDemo({ slug: "ia", brand: "Hiland Bot", color: "#2F6F62" }),

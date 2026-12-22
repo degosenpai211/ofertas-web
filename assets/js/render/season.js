@@ -5,7 +5,7 @@ import { dict } from "../core/text.js"
 // Promo de diciembre (la del volante). theme-boot.js decide si es temporada y marca
 // <html data-season="navidad"> antes del primer pintado; aquí solo se lee esa marca.
 export const SEASON = { id: "navidad" }
-export const PROMO = { priceBs: 500 }
+export const PROMO = { priceBs: 600 }
 
 const RIBBON_ID = "season-ribbon"
 
@@ -42,10 +42,8 @@ function phoneMockMarkup() {
 
 export function promoCardMarkup() {
   const x = dict().xmas
-  const [stickerTop, stickerBottom] = x.sticker
   return `<article class="promo-card">
     <div class="promo-visual">
-      <span class="promo-sticker"><small>${stickerTop}</small>${stickerBottom}</span>
       ${phoneMockMarkup()}
     </div>
     <div class="promo-body">

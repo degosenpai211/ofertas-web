@@ -4,155 +4,95 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Panel Norte — CRUD</title>
+    <title>Panel Norte — Panel para organizar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="demo.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
-    <style>
-      body { margin:0; font-family:Outfit,sans-serif; background:#f7f4ee; color:#0f172a; display:grid; grid-template-columns:220px 1fr; min-height:100vh; }
-      .demo { grid-column:1/-1; }
-      aside { background:#0f766e; color:#f0fdfa; padding:22px 16px; }
-      aside strong { display:block; margin-bottom:16px; letter-spacing:-0.02em; }
-      aside button { display:block; width:100%; text-align:left; background:transparent; border:0; color:#ccfbf1; padding:10px 12px; border-radius:10px; cursor:pointer; font:inherit; }
-      aside button.on { background:rgba(255,255,255,.16); color:#fff; font-weight:600; }
-      main { padding:28px; }
-      .toolbar { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center; }
-      button.primary { background:#0f766e; color:#f0fdfa; border:0; border-radius:999px; padding:8px 14px; cursor:pointer; }
-      input, select { font:inherit; border:1px solid #e4ddd2; border-radius:10px; padding:8px 10px; background:#fffcf8; }
-      table { width:100%; border-collapse:collapse; margin-top:16px; background:#fffcf8; border-radius:16px; overflow:hidden; box-shadow:0 10px 30px rgba(15,23,42,.06); }
-      th, td { text-align:left; padding:12px; border-bottom:1px solid #e4ddd2; font-size:14px; }
-      .ghost { background:#fffcf8; border:1px solid #e4ddd2; border-radius:999px; padding:6px 10px; cursor:pointer; }
-      dialog { border:0; border-radius:16px; padding:20px; width:min(420px,92vw); box-shadow:0 16px 40px rgba(15,23,42,.16); }
-      dialog::backdrop { background:rgba(15,23,42,.35); }
-      dialog form { display:grid; gap:10px; }
-      .toast { position:fixed; bottom:16px; right:16px; background:#0f172a; color:#fff; padding:10px 14px; border-radius:12px; display:none; }
-      .empty { padding:24px; color:#5b6573; }
-      .pill { font-size:12px; padding:2px 8px; border-radius:999px; background:#ccfbf1; color:#0f766e; }
-      .pill.off { background:#ffedd5; color:#c2410c; }
-      @media (max-width:700px) { body { grid-template-columns:1fr; } aside { display:flex; gap:8px; align-items:center; } aside button { width:auto; } }
-    </style>
+    <link rel="stylesheet" href="extras-panel.css" />
+    <link rel="stylesheet" href="crud.css" />
   </head>
   <body>
-    <div class="demo"><span>Ejemplo · CRUD · 4.800 Bs (USD 435)</span><a href="../index.html">Volver al catálogo</a></div>
-    <aside>
-      <strong>Norte Admin</strong>
-      <button class="on" data-tab="clientes" type="button">Clientes</button>
-      <button data-tab="productos" type="button">Inventario</button>
-    </aside>
-    <main>
-      <div class="toolbar">
-        <div>
-          <h1 id="title" style="margin:0">Clientes</h1>
-          <p style="color:#6b645c;margin:4px 0 0">Alta, edición, baja y búsqueda. Se guarda en este navegador.</p>
-        </div>
-        <div>
-          <input id="q" placeholder="Buscar…" />
-          <button class="primary" id="nuevo" type="button">Nuevo</button>
-        </div>
+    <div class="demo"><span>Ejemplo · Panel para organizar · <span data-pack-price>4.800 Bs</span> · activa los extras y mira el cambio</span><a href="../index.html" target="_top">Volver al catálogo</a></div>
+
+    <div class="page" id="page">
+      <div class="app">
+        <aside class="side">
+          <div class="brand"><span class="logo">PN</span><span>Panel Norte</span></div>
+          <nav class="tabs" aria-label="Secciones">
+            <button type="button" class="tab is-on" data-tab="productos">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4-8-4zM4 7v10l8 4 8-4V7" /></svg>Productos
+            </button>
+            <button type="button" class="tab" data-tab="proveedores" data-extra="extraResource" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h13V6H3zM16 10h3l2 3v4h-5" /><circle cx="7" cy="18" r="1.6" /><circle cx="18" cy="18" r="1.6" /></svg>Proveedores
+            </button>
+            <button type="button" class="tab" data-tab="historial" data-extra="changeLog" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 8v4l3 2" /></svg>Historial
+            </button>
+          </nav>
+          <div class="who">
+            <label for="role">Entraste como</label>
+            <select id="role">
+              <option value="admin">Ana · Administradora</option>
+              <option value="operador">Luis · Operador</option>
+              <option value="lectura" data-extra="readOnlyRole" hidden>Contadora · Solo lectura</option>
+            </select>
+            <p class="role-note" id="role-note"></p>
+          </div>
+        </aside>
+
+        <main class="main">
+          <header class="head">
+            <div>
+              <h1 id="title">Productos</h1>
+              <p class="sub" id="subtitle"></p>
+            </div>
+            <div class="head-actions">
+              <button type="button" class="btn ghost" id="import" data-extra="importCsv" hidden>Importar CSV</button>
+              <button type="button" class="btn ghost" id="export" data-extra="exportCsv" hidden>Exportar Excel</button>
+              <button type="button" class="btn primary" id="new">+ Nuevo</button>
+            </div>
+          </header>
+
+          <section class="kpis" id="kpis"></section>
+
+          <div class="toolbar" id="toolbar">
+            <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="m20 20-4-4" /></svg><input id="q" placeholder="Buscar por nombre o código…" /></label>
+            <div class="filters" data-extra="combinedFilters" hidden>
+              <select id="f-cat" aria-label="Categoría"></select>
+              <select id="f-stock" aria-label="Stock">
+                <option value="">Todo el stock</option>
+                <option value="low">Stock bajo</option>
+                <option value="out">Agotados</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap" id="table-wrap">
+            <table>
+              <thead id="thead"></thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+          <footer class="pager" id="pager"></footer>
+
+          <ol class="log" id="log" hidden></ol>
+        </main>
       </div>
-      <table>
-        <thead id="head"></thead>
-        <tbody id="rows"></tbody>
-      </table>
-    </main>
-    <dialog id="dlg">
-      <form method="dialog" id="form"></form>
-    </dialog>
-    <div class="toast" id="toast"></div>
+    </div>
+
+    <div class="modal" id="modal" data-overlay hidden>
+      <form class="sheet" id="form" novalidate>
+        <h2 id="form-title">Nuevo producto</h2>
+        <div class="fields" id="fields"></div>
+        <div class="sheet-actions">
+          <button type="button" class="btn ghost" id="cancel">Cancelar</button>
+          <button type="submit" class="btn primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+
     <script src="embed.js"></script>
-    <script>
-      const db = {
-        clientes: JSON.parse(localStorage.getItem("norte-c") || "null") || [
-          { id: "1", nombre: "Carla Méndez", whatsapp: "71000001", estado: "activo" },
-          { id: "2", nombre: "Taller Sur", whatsapp: "71000002", estado: "activo" },
-        ],
-        productos: JSON.parse(localStorage.getItem("norte-p") || "null") || [
-          { id: "1", nombre: "Pastillas de freno", stock: 3, precio: 180 },
-          { id: "2", nombre: "Filtro de aceite", stock: 11, precio: 45 },
-        ],
-      }
-      let tab = "clientes"
-      let editing = null
-      const schemas = {
-        clientes: [
-          ["nombre", "Nombre"],
-          ["whatsapp", "WhatsApp"],
-          ["estado", "Estado"],
-        ],
-        productos: [
-          ["nombre", "Nombre"],
-          ["stock", "Stock"],
-          ["precio", "Precio Bs"],
-        ],
-      }
-      function persist() {
-        localStorage.setItem("norte-c", JSON.stringify(db.clientes))
-        localStorage.setItem("norte-p", JSON.stringify(db.productos))
-      }
-      function toast(msg) {
-        const el = document.getElementById("toast")
-        el.textContent = msg
-        el.style.display = "block"
-        setTimeout(() => { el.style.display = "none" }, 1400)
-      }
-      function render() {
-        document.getElementById("title").textContent = tab === "clientes" ? "Clientes" : "Inventario"
-        document.querySelectorAll("aside button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab))
-        const cols = schemas[tab]
-        document.getElementById("head").innerHTML = `<tr>${cols.map((c) => `<th>${c[1]}</th>`).join("")}<th></th></tr>`
-        const q = document.getElementById("q").value.toLowerCase()
-        const rows = db[tab].filter((r) => JSON.stringify(r).toLowerCase().includes(q))
-        const body = document.getElementById("rows")
-        if (!rows.length) {
-          body.innerHTML = `<tr><td class="empty" colspan="5">No hay registros. Crea el primero.</td></tr>`
-          return
-        }
-        body.innerHTML = rows.map((r) => `<tr>
-          ${cols.map(([k]) => `<td>${k === "estado" ? `<span class="pill ${r[k] === "inactivo" ? "off" : ""}">${r[k]}</span>` : r[k]}</td>`).join("")}
-          <td>
-            <button class="ghost" data-edit="${r.id}">Editar</button>
-            <button class="ghost" data-del="${r.id}">Borrar</button>
-          </td>
-        </tr>`).join("")
-      }
-      function openForm(row) {
-        editing = row
-        const cols = schemas[tab]
-        const form = document.getElementById("form")
-        form.innerHTML = `<h3>${row ? "Editar" : "Nuevo"}</h3>` + cols.map(([k, label]) => {
-          if (k === "estado") {
-            return `<select name="${k}"><option>activo</option><option>inactivo</option></select>`
-          }
-          const type = k === "stock" || k === "precio" ? "number" : "text"
-          return `<input name="${k}" type="${type}" required placeholder="${label}" />`
-        }).join("") + `<div><button class="primary" value="ok">Guardar</button> <button class="ghost" value="cancel">Cancelar</button></div>`
-        if (row) cols.forEach(([k]) => { if (form[k]) form[k].value = row[k] })
-        document.getElementById("dlg").showModal()
-      }
-      document.getElementById("q").oninput = render
-      document.getElementById("nuevo").onclick = () => openForm(null)
-      document.querySelectorAll("aside button").forEach((b) => {
-        b.onclick = () => { tab = b.dataset.tab; document.getElementById("q").value = ""; render() }
-      })
-      document.getElementById("rows").onclick = (e) => {
-        const id = e.target.dataset.edit || e.target.dataset.del
-        if (!id) return
-        if (e.target.dataset.del) {
-          if (!confirm("¿Borrar este registro?")) return
-          db[tab] = db[tab].filter((r) => r.id !== id)
-          persist(); render(); toast("Eliminado")
-        } else openForm(db[tab].find((r) => r.id === id))
-      }
-      document.getElementById("form").onsubmit = (e) => {
-        if (e.submitter?.value !== "ok") return
-        const data = {}
-        schemas[tab].forEach(([k]) => {
-          data[k] = k === "stock" || k === "precio" ? Number(e.target[k].value) : e.target[k].value
-        })
-        if (editing) Object.assign(editing, data)
-        else db[tab].unshift({ id: String(Date.now()), ...data })
-        persist(); render(); toast("Guardado")
-      }
-      render()
-    </script>
+    <script type="module" src="crud.js"></script>
   </body>
 </html>

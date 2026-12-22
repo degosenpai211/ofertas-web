@@ -4,105 +4,79 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Hiland Bot — IA</title>
+    <title>Hiland Bot — Asistente con IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="demo.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
-    <style>
-      * { box-sizing: border-box; }
-      body { margin:0; font-family:Outfit,sans-serif; background:#0b1220; color:#f1f5f9; }
-      .demo { background:#0f766e; }
-      .demo a { color:#f0fdfa; }
-      main { display:grid; gap:16px; padding:20px; width:min(1080px,100%); margin:auto; }
-      @media (min-width:900px) { main { grid-template-columns:1fr 1fr; } }
-      h1 { font-family:Fraunces,serif; font-size:1.8rem; margin:0 0 8px; letter-spacing:-0.03em; }
-      .muted { color:#94a3b8; font-size:.92rem; }
-      .card { background:#111827; border:1px solid #1f2a3c; border-radius:16px; padding:16px; min-height:420px; display:flex; flex-direction:column; box-shadow:0 12px 32px rgba(0,0,0,.28); }
-      .log { font-family:ui-monospace,monospace; font-size:12px; background:#0b1220; padding:12px; border-radius:12px; flex:1; white-space:pre-wrap; color:#99f6e4; overflow:auto; }
-      .chat { flex:1; overflow:auto; display:flex; flex-direction:column; gap:8px; }
-      .msg { max-width:80%; padding:8px 12px; border-radius:12px; font-size:.92rem; }
-      .msg.user { align-self:flex-end; background:#0f766e; color:#f0fdfa; }
-      .msg.bot { align-self:flex-start; background:#1f2a3c; }
-      .msg.typing { opacity:.7; font-style:italic; }
-      form { display:flex; gap:8px; margin-top:10px; }
-      input { flex:1; border-radius:999px; border:1px solid #1f2a3c; background:#0b1220; color:#fff; padding:8px 14px; }
-      button { background:#2dd4bf; color:#042f2e; border:0; border-radius:999px; padding:8px 14px; cursor:pointer; font-weight:600; }
-      .chips { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
-      .chips button { background:#1f2a3c; color:#f1f5f9; font-weight:500; }
-    </style>
+    <link rel="stylesheet" href="extras-panel.css" />
+    <link rel="stylesheet" href="ia.css" />
   </head>
   <body>
-    <div class="demo">
-      <span>Ejemplo · Conexiones IA · 2.200 Bs (USD 200) · demo local, sin API key</span>
-      <a href="../index.html">Volver al catálogo</a>
+    <div class="demo"><span>Ejemplo · Asistente con IA · <span data-pack-price>2.200 Bs</span> · escríbele y activa los extras</span><a href="../index.html" target="_top">Volver al catálogo</a></div>
+
+    <div class="page" id="page">
+      <div class="layout">
+        <section class="intro">
+          <p class="eyebrow">Hiland · llantas y mecánica · Santa Cruz</p>
+          <h1>Responde a tus clientes a las 11 de la noche, sin que tú estés.</h1>
+          <p class="lead">El asistente conoce tus precios, tu stock y tu horario. Contesta en segundos y, cuando no sabe, te pasa la conversación.</p>
+          <ul class="facts">
+            <li><strong>8 s</strong><span>tiempo de respuesta</span></li>
+            <li><strong>24/7</strong><span>también feriados</span></li>
+            <li><strong>0</strong><span>respuestas inventadas</span></li>
+          </ul>
+        </section>
+
+        <section class="phone" aria-label="Chat con el asistente">
+          <header class="chat-head">
+            <span class="avatar">H</span>
+            <div><strong>Hiland · Llantas</strong><small id="status">en línea · responde al instante</small></div>
+            <div class="channels" data-extra="extraChannel" hidden role="group" aria-label="Canal">
+              <button type="button" class="is-on" data-channel="whatsapp">WhatsApp</button>
+              <button type="button" data-channel="web">Web</button>
+            </div>
+          </header>
+          <p class="quiet" data-extra="quietHours" hidden>Fuera de horario: el asistente responde y mañana a las 8:30 te escribe una persona.</p>
+          <div class="chat" id="chat" aria-live="polite"></div>
+          <div class="chips" id="chips"></div>
+          <form class="composer" id="composer">
+            <input id="message" placeholder="Escribe un mensaje" autocomplete="off" />
+            <button type="button" class="mic" id="mic" data-extra="voice" hidden aria-label="Enviar nota de voz">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+            </button>
+            <button type="submit" class="send" aria-label="Enviar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-6 16-3-7z" /></svg>
+            </button>
+          </form>
+        </section>
+
+        <section class="owner" aria-label="Lo que ve el dueño">
+          <header>
+            <h2>Lo que ves tú</h2>
+            <p>Un resumen del día, sin tener que leer cada chat.</p>
+          </header>
+          <div class="stats">
+            <div><strong id="stat-answered">37</strong><span>respondidos</span></div>
+            <div><strong id="stat-leads">6</strong><span>quieren comprar</span></div>
+            <div><strong id="stat-human">2</strong><span>te esperan</span></div>
+          </div>
+          <div class="tone" data-extra="promptTuning" hidden>
+            <span>Tono del asistente</span>
+            <div role="group" aria-label="Tono">
+              <button type="button" class="is-on" data-tone="cercano">Cercano</button>
+              <button type="button" data-tone="formal">Formal</button>
+            </div>
+          </div>
+          <h3>Qué hizo con el último mensaje</h3>
+          <p class="last" id="last-action">Todavía nada. Escríbele algo al chat.</p>
+          <h3>Conversaciones de hoy</h3>
+          <ul class="convos" id="convos"></ul>
+        </section>
+      </div>
     </div>
-    <main>
-      <section class="card">
-        <h1>Hiland Bot</h1>
-        <p class="muted">En producción esto pega a Groq/OpenAI o WhatsApp. Aquí el “modelo” es local: entiende stock, horario y deriva a humano.</p>
-        <div class="chips">
-          <button type="button" data-q="¿Tienen pastillas de freno?">Stock</button>
-          <button type="button" data-q="¿Hasta qué hora atienden?">Horario</button>
-          <button type="button" data-q="Quiero una proforma">Proforma</button>
-        </div>
-        <div class="chat" id="chat"></div>
-        <form id="form">
-          <input id="q" placeholder="Escribe al taller…" autocomplete="off" />
-          <button type="submit">Enviar</button>
-        </form>
-      </section>
-      <section class="card">
-        <h1>Request / response</h1>
-        <p class="muted">Así se ve la conexión: el front llama POST /ai/chat y el backend elige tool o texto.</p>
-        <div class="log" id="log">Esperando mensaje…</div>
-      </section>
-    </main>
-    <script>
-      const chat = document.getElementById("chat")
-      const log = document.getElementById("log")
-      const replies = [
-        [/freno|pastilla|stock/i, "stock_lookup", "Sí: pastillas delanteras, 3 pares. Bs. 180 el par. ¿Reservo?"],
-        [/hora|atiend/i, "hours", "Lun–sáb 8:30–18:00, Equipetrol. Domingos cerrado."],
-        [/proforma|cotiz/i, "create_lead", "Te armo la proforma. Nombre y WhatsApp y en 10 min la tienes."],
-      ]
-      function add(role, text) {
-        const el = document.createElement("div")
-        el.className = "msg " + role
-        el.textContent = text
-        chat.appendChild(el)
-        chat.scrollTop = chat.scrollHeight
-      }
-      async function ask(text) {
-        add("user", text)
-        const hit = replies.find(([re]) => re.test(text))
-        const tool = hit ? hit[1] : "fallback"
-        const answer = hit ? hit[2] : "Eso se lo paso a un humano del taller. ¿WhatsApp?"
-        log.textContent = JSON.stringify({
-          endpoint: "POST /ai/chat",
-          request: { channel: "web", message: text },
-          tool,
-          response: { text: answer },
-        }, null, 2)
-        const wait = document.createElement("div")
-        wait.className = "msg bot typing"
-        wait.textContent = "escribiendo…"
-        chat.appendChild(wait)
-        chat.scrollTop = chat.scrollHeight
-        await new Promise((r) => setTimeout(r, 650))
-        wait.remove()
-        add("bot", answer)
-      }
-      document.getElementById("form").onsubmit = (e) => {
-        e.preventDefault()
-        const q = document.getElementById("q")
-        if (!q.value.trim()) return
-        ask(q.value.trim())
-        q.value = ""
-      }
-      document.querySelectorAll("[data-q]").forEach((b) => {
-        b.onclick = () => ask(b.dataset.q)
-      })
-      add("bot", "Soy el bot del taller. Pregunta stock, horario o una proforma.")
-    </script>
+
     <script src="embed.js"></script>
+    <script type="module" src="ia.js"></script>
   </body>
 </html>
